@@ -52,23 +52,11 @@ Because no single propulsion cycle or hull configuration can economically satisf
 
 ---
 
-## 🌐 Hosting on GitHub Pages
-
-This repository is structured for immediate static hosting via **GitHub Pages**:
-
-1. Navigate to your repository **Settings** on GitHub.
-2. Select the **Pages** tab on the left sidebar.
-3. Under **Build and deployment**, set the **Source** to `Deploy from a branch`.
-4. Choose the `main` (or `master`) branch and select `/ (root)` folder, then click **Save**.
-5. Your interactive research workstation will be live at `https://[your-github-username].github.io/chronos-aethelgard-deepspace-economics/`.
-
----
-
 ## 📖 How to Cite This Research
 
 If you utilize this research paper, architectural models, or web application in academic publications, technical reports, or system engineering designs, please cite as:
 
-> **Samuelson, G.** (2026). *Techno-Economic Architecture and Lifecycle Capital Valuation of an Omni-Regime Crewed Spacecraft for Universal Deep-Space Transit*. Department of Astro-Economics, Gravitational Systems Engineering, and Deep-Space Architecture. Zenodo / GitHub Open Repository. DOI: 10.5281/zenodo.[Repository-DOI].
+> **Samuelson, G.** (2026). *Techno-Economic Architecture and Lifecycle Capital Valuation of an Omni-Regime Crewed Spacecraft for Universal Deep-Space Transit*. Department of Astro-Economics, Gravitational Systems Engineering, and Deep-Space Architecture. Zenodo / GitHub Open Repository. DOI: 10.13140/RG.2.2.20993.70240.
 
 ---
 
