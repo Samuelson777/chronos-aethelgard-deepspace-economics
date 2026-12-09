@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Chronos-Aethelgard | Omni-Regime Spacecraft Research &amp; Keywords Explorer</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- Chosen Palette: Warm Parchment & Deep Cosmos Slate (Background: #FAF8F5 Stone-50, Cards: #FFFFFF, Primary Text: #1C1917 Stone-900, Primary Accent: #0F766E Teal-700, Secondary Accent: #B45309 Amber-700) -->
+<!-- Application Structure Plan: Designed as a task-oriented, five-module interactive research synthesis rather than a linear manuscript scroll. Module 1 immediately surfaces the requested publication keywords, disciplinary taxonomy, and ASJC/JEL indexing codes with interactive domain filtering and one-click journal copy tools. Module 2 provides a dynamic Three-Tier Spacecraft Architecture & Lifecycle Cost (LCC) command deck allowing users to toggle between Tier I, Tier II, and Tier III to inspect WBS 1.0–10.0 hardware masses, AMCM parameters, and Monte Carlo P10–P95 cost-risk distributions. Module 3 contrasts propulsion Isp/exhaust velocity regimes and historical heavy-lift launch deflation ($54,500/kg Shuttle vs. $100/kg Starship). Module 4 offers interactive bioastronautics tools for centrifugal artificial gravity biomechanics and 100-year Equivalent System Mass (ESM) ECLSS breakeven modeling. Module 5 visualizes the 2026 global macroeconomic benchmarks ($128.0T World GDP) and International Space Development Bank (ISDB) multinational consortium capital stack, concluding with formal academic declarations and references. -->
+<!-- Visualization & Content Choices: 1) Publication Keywords & Taxonomy -> Goal: Inform & Organize -> Interactive filterable badge grid + JS clipboard export -> Enables instant manuscript indexing. 2) Tier LCC Breakdown & Monte Carlo Risk -> Goal: Compare & Inform -> Chart.js Stacked Bar & Grouped Percentile Bar Charts (Canvas) + dynamic WBS table -> Clarifies hardware vs. exotic propellant cost drivers across tiers. 3) Propulsion Specific Impulse & Launch Cost Deflation -> Goal: Compare & Change -> Chart.js Logarithmic Horizontal Bar Chart (Canvas) + interactive launch regime selector -> Demonstrates why Isp matching and Starship reuse shift bottlenecks from launch to He-3/antiproton ISRU. 4) Artificial Gravity & 100-Year ECLSS ESM Breakeven -> Goal: Relationships & Change -> Interactive HTML/JS radius-RPM physics calculator + Chart.js Multi-Line Chart (Canvas) -> Shows Coriolis comfort limits and the 1.96-year MELiSSA + Synthetic Torpor mass breakeven. 5) ISDB Multinational Financing -> Goal: Organize & Compare -> Chart.js Doughnut Chart (Canvas) + tier-reactive consortium allocation table -> Demonstrates macroeconomic feasibility at 0.025%–0.160% of 2026 World GDP. Confirmed NO SVG and NO Mermaid JS used. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<style>
+  body {
+    background-color: #FAF8F5;
+    color: #1C1917;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 310px;
+    max-height: 390px;
+  }
+  @media (min-width: 768px) {
+    .chart-container {
+      height: 350px;
+    }
+  }
+  .tab-active {
+    background-color: #0F766E;
+    color: #FFFFFF;
+    border-color: #0F766E;
+  }
+  .tab-inactive {
+    background-color: #FFFFFF;
+    color: #44403C;
+    border-color: #D6D3D1;
+  }
+  .tab-inactive:hover {
+    background-color: #F5F5F4;
+  }
+</style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+
+<header class="sticky top-0 z-40 bg-stone-50/95 backdrop-blur border-b border-stone-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="inline-block px-2 py-0.5 text-xs font-semibold tracking-wider uppercase bg-teal-100 text-teal-800 rounded">Original Research Paper</span>
+        <span class="text-xs text-stone-500 font-medium">Nov 16, 2026 &bull; Author: SAMUELSON G</span>
+      </div>
+      <h1 class="text-base sm:text-lg font-bold text-stone-900 leading-tight mt-0.5">
+        Project Chronos-Aethelgard: Omni-Regime Crewed Spacecraft Valuation
+      </h1>
+    </div>
+    <nav class="flex flex-wrap gap-1.5 text-xs font-medium">
+      <a href="#keywords-section" class="px-2.5 py-1.5 rounded-md bg-amber-100 text-amber-900 hover:bg-amber-200 transition">Keywords &amp; Codes</a>
+      <a href="#tiers-section" class="px-2.5 py-1.5 rounded-md bg-stone-200/70 text-stone-800 hover:bg-stone-300/70 transition">3-Tier LCC &amp; WBS</a>
+      <a href="#propulsion-section" class="px-2.5 py-1.5 rounded-md bg-stone-200/70 text-stone-800 hover:bg-stone-300/70 transition">Propulsion &amp; Launch</a>
+      <a href="#habitation-section" class="px-2.5 py-1.5 rounded-md bg-stone-200/70 text-stone-800 hover:bg-stone-300/70 transition">Gravity &amp; ECLSS</a>
+      <a href="#finance-section" class="px-2.5 py-1.5 rounded-md bg-stone-200/70 text-stone-800 hover:bg-stone-300/70 transition">ISDB Finance</a>
+      <a href="#declarations-section" class="px-2.5 py-1.5 rounded-md bg-stone-200/70 text-stone-800 hover:bg-stone-300/70 transition">Declarations</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+  <section class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+    <div class="max-w-4xl">
+      <p class="text-xs font-semibold uppercase tracking-widest text-teal-700 mb-2">Executive Synthesis &amp; Abstract</p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight mb-4">
+        Techno-Economic Architecture and Lifecycle Capital Valuation of an Omni-Regime Crewed Spacecraft for Universal Deep-Space Transit
+      </h2>
+      <p class="text-sm sm:text-base text-stone-700 leading-relaxed mb-6">
+        Constructing a fully functional, self-sustaining crewed spacecraft capable of traversing every regime of space—spanning cislunar orbit, planetary gravity wells, the Kuiper Belt, the Oort Cloud, and nearby interstellar space—requires reconciling relativistic rocket physics with NASA Advanced Missions Cost Model (AMCM) parametric engineering and global macro-finance. Rather than fielding a single monolithic vessel, <strong>SAMUELSON G</strong> establishes a modular, three-tier architecture (<em>Project Chronos-Aethelgard</em>) evaluated in constant FY2026 USD across deterministic baselines and a 10,000-trial Monte Carlo risk simulation.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+        <div class="text-xs font-semibold uppercase text-stone-500">Tier I: Intra-System Cruiser</div>
+        <div class="text-2xl font-extrabold text-teal-700 mt-1">$704.77B</div>
+        <div class="text-xs text-stone-600 mt-1">P50: $746.30B &bull; 0.25–30 AU &bull; &Delta;v 400 km/s &bull; 24 Crew</div>
+      </div>
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+        <div class="text-xs font-semibold uppercase text-stone-500">Tier II: Oort Precursor</div>
+        <div class="text-2xl font-extrabold text-teal-700 mt-1">$2.40T</div>
+        <div class="text-xs text-stone-600 mt-1">P50: $2.55T &bull; 30–10,000 AU &bull; 0.012c &bull; 60 Crew</div>
+      </div>
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+        <div class="text-xs font-semibold uppercase text-stone-500">Tier III: Interstellar Ark</div>
+        <div class="text-2xl font-extrabold text-amber-700 mt-1">$11.05T</div>
+        <div class="text-xs text-stone-600 mt-1">P50: $11.88T &bull; 4.3+ ly &bull; 0.12c &bull; 200–500 Crew</div>
+      </div>
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+        <div class="text-xs font-semibold uppercase text-stone-500">Macroeconomic Burden</div>
+        <div class="text-2xl font-extrabold text-stone-900 mt-1">0.025%–0.160%</div>
+        <div class="text-xs text-stone-600 mt-1">Annualized CapEx share of 2026 World GDP ($128.0T)</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="keywords-section" class="bg-white rounded-2xl border-2 border-amber-300/80 p-6 sm:p-8 shadow-sm">
+    <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 mb-6">
+      <div class="max-w-3xl">
+        <span class="inline-block px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-900 rounded mb-2">Manuscript Indexing &amp; Metadata</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Publication Keywords &amp; Academic Classification Codes</h2>
+        <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+          This section provides the standardized journal keyword string, discipline-categorized indexing terms, and international ASJC/JEL classification codes for SAMUELSON G's research paper. Filter keywords by scientific domain or copy formatted citations directly for manuscript submission.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <button id="copy-journal-kw" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-teal-700 text-white hover:bg-teal-800 transition shadow-sm">
+          &#128203; Copy Journal Keyword Line
+        </button>
+        <button id="copy-all-kw" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-stone-800 text-white hover:bg-stone-900 transition shadow-sm">
+          &#128209; Copy All Categorized Terms
+        </button>
+      </div>
+    </div>
+
+    <div id="copy-toast" class="hidden mb-4 px-4 py-2 rounded-lg bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold">
+      Copied to clipboard for journal submission.
+    </div>
+
+    <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 mb-6">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-1">Standard 10-Term Journal Keyword Line</div>
+      <p id="journal-kw-text" class="text-sm font-medium text-stone-900 leading-relaxed">
+        Astro-Economics; Parametric Cost Estimation; Advanced Missions Cost Model (AMCM); Nuclear Fusion Propulsion; Antiproton-Catalyzed Microfission/Fusion (ACMF); Centrifugal Artificial Gravity; Bioregenerative Life Support (MELiSSA); Active Magnetic Radiation Shielding; In-Space Servicing, Assembly, and Manufacturing (ISAM); International Space Development Bank (ISDB)
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 mb-4">
+      <span class="text-xs font-semibold text-stone-500 mr-1">Filter by Discipline:</span>
+      <button data-kw-filter="all" class="kw-filter-btn px-3 py-1 rounded-full text-xs font-semibold border tab-active">All Domains (26)</button>
+      <button data-kw-filter="economics" class="kw-filter-btn px-3 py-1 rounded-full text-xs font-semibold border tab-inactive">Space Economics &amp; Costing</button>
+      <button data-kw-filter="propulsion" class="kw-filter-btn px-3 py-1 rounded-full text-xs font-semibold border tab-inactive">Relativistic Propulsion</button>
+      <button data-kw-filter="bio" class="kw-filter-btn px-3 py-1 rounded-full text-xs font-semibold border tab-inactive">Bioastronautics &amp; Gravity</button>
+      <button data-kw-filter="finance" class="kw-filter-btn px-3 py-1 rounded-full text-xs font-semibold border tab-inactive">Macro-Finance &amp; ISAM</button>
+    </div>
+
+    <div id="keyword-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mb-6"></div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-stone-200">
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+        <div class="text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">All Science Journal Classification (ASJC) Codes</div>
+        <ul class="text-xs text-stone-700 space-y-1.5">
+          <li><span class="font-mono font-bold text-teal-800 bg-teal-50 px-1.5 py-0.5 rounded">2202</span> Aerospace Engineering</li>
+          <li><span class="font-mono font-bold text-teal-800 bg-teal-50 px-1.5 py-0.5 rounded">3103</span> Astronomy and Astrophysics / Space and Planetary Science</li>
+          <li><span class="font-mono font-bold text-teal-800 bg-teal-50 px-1.5 py-0.5 rounded">2002</span> Economics and Econometrics</li>
+        </ul>
+      </div>
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+        <div class="text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Journal of Economic Literature (JEL) Codes</div>
+        <ul class="text-xs text-stone-700 space-y-1.5">
+          <li><span class="font-mono font-bold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded">O32</span> Management of Technological Innovation and R&amp;D</li>
+          <li><span class="font-mono font-bold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded">H54</span> Infrastructures; Other Public Investment and Capital Stock</li>
+          <li><span class="font-mono font-bold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded">G15</span> International Financial Markets</li>
+          <li><span class="font-mono font-bold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded">Q57</span> Ecological Economics &amp; Bioeconomics</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="tiers-section" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+      <div class="max-w-3xl">
+        <span class="inline-block px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-teal-100 text-teal-900 rounded mb-2">Parametric Systems Valuation</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Three-Tier Spacecraft Architecture, WBS &amp; Monte Carlo Risk</h2>
+        <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+          Explore the deterministic Lifecycle Cost (LCC), 10-element Work Breakdown Structure (WBS) hardware masses, and 10,000-trial Monte Carlo risk percentiles (P10–P95) calculated via the NASA Johnson Space Center Advanced Missions Cost Model (AMCM) in FY2026 USD. Select a spacecraft tier below to dynamically inspect subsystem engineering parameters and cost drivers.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <button data-tier="tier1" class="tier-btn px-4 py-2 rounded-lg text-xs font-bold border tab-active transition">Tier I: Solar Omni-Cruiser</button>
+        <button data-tier="tier2" class="tier-btn px-4 py-2 rounded-lg text-xs font-bold border tab-inactive transition">Tier II: Oort Precursor</button>
+        <button data-tier="tier3" class="tier-btn px-4 py-2 rounded-lg text-xs font-bold border tab-inactive transition">Tier III: Interstellar Ark</button>
+      </div>
+    </div>
+
+    <div id="tier-detail-banner" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 p-4 rounded-xl bg-stone-50 border border-stone-200 mb-6 text-center"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+      <div class="flex flex-col">
+        <h3 class="text-sm font-bold text-stone-800 mb-1">Lifecycle Cost (LCC) Composition Across Tiers ($ Billions)</h3>
+        <p class="text-xs text-stone-500 mb-3">Flight hardware DDT&amp;E dominates Tier I (67.6%), while exotic He-3 and antiproton propellant synthesis rises to 38.4% ($4.24T) in Tier III.</p>
+        <div class="chart-container">
+          <canvas id="lccBreakdownChart"></canvas>
+        </div>
+      </div>
+      <div class="flex flex-col">
+        <h3 class="text-sm font-bold text-stone-800 mb-1">10,000-Trial Monte Carlo Cost-Risk Distribution (<span id="mc-tier-label">Tier I</span>)</h3>
+        <p class="text-xs text-stone-500 mb-3">NASA standard P70 Agency Baseline Commitment requires $828.7B (Tier I), $2.81T (Tier II), and $13.05T (Tier III) to buffer technical difficulty (D) uncertainty.</p>
+        <div class="chart-container">
+          <canvas id="monteCarloChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto rounded-xl border border-stone-200">
+      <table class="min-w-full text-xs text-left">
+        <thead class="bg-stone-100 text-stone-700 font-bold uppercase">
+          <tr>
+            <th class="px-3 py-3">WBS</th>
+            <th class="px-3 py-3">Spacecraft Subsystem Element</th>
+            <th class="px-3 py-3 text-center">AMCM (S / B / D)</th>
+            <th class="px-3 py-3 text-right">Selected Dry Mass</th>
+            <th class="px-3 py-3 text-right">Selected Hardware Cost</th>
+            <th class="px-3 py-3 text-right">Share of Hardware</th>
+          </tr>
+        </thead>
+        <tbody id="wbs-table-body" class="divide-y divide-stone-200 bg-white"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="propulsion-section" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+    <div class="max-w-3xl mb-6">
+      <span class="inline-block px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-teal-100 text-teal-900 rounded mb-2">Relativistic Astrodynamics &amp; Launch Economics</span>
+      <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Propulsion Trade Space &amp; Heavy-Lift Launch Deflation</h2>
+      <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+        Matching exhaust velocity (ve = Isp &middot; g0) to mission &Delta;v prevents exponential propellant mass ratios under the relativistic rocket equation. Meanwhile, full launch reusability (Starship Block 3/4 at $100–$200/kg) reduces Earth-to-LEO emplacement costs to less than 0.1% of total mission lifecycle expenditure.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      <div class="flex flex-col">
+        <h3 class="text-sm font-bold text-stone-800 mb-1">Specific Impulse (Isp) Across Candidate Propulsion Cycles (Log Scale)</h3>
+        <p class="text-xs text-stone-500 mb-3">A Tri-Mode Propulsion Hierarchy pairs SSTO chemical landers with Spherical Torus D–He3 fusion (40,000 s) and Pulsed ICF/ACMF (1,000,000 s).</p>
+        <div class="chart-container">
+          <canvas id="propulsionChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-stone-50 rounded-xl border border-stone-200 p-5">
+        <h3 class="text-sm font-bold text-stone-800 mb-1">Interactive Launch Regime Cost Sensitivity Calculator</h3>
+        <p class="text-xs text-stone-600 mb-4">Select an aerospace launch pricing regime to compare Earth-to-LEO structural emplacement costs across all three vessel tiers.</p>
+        
+        <label for="launch-regime-select" class="block text-xs font-bold text-stone-700 mb-1.5">Select Launch Economic Regime:</label>
+        <select id="launch-regime-select" class="w-full p-2.5 text-xs font-semibold rounded-lg border border-stone-300 bg-white text-stone-900 mb-4 focus:outline-none focus:border-teal-700">
+          <option value="54500">Regime A: Legacy Government (Space Shuttle / SLS — $54,500/kg)</option>
+          <option value="15000">Regime B: Expendable Heavy (Titan IV / Ariane 5 — $15,000/kg)</option>
+          <option value="1500">Regime C: Partial Reusability (Falcon 9 / Heavy — $1,500/kg)</option>
+          <option value="150" selected>Regime D: Mature Super-Heavy Baseline (Starship Block 3/4 — $100–$200/kg)</option>
+          <option value="20">Regime E: Asymptotic 70-Flight Reuse (Starship Block 4 — $20/kg)</option>
+        </select>
+
+        <div id="launch-results-grid" class="space-y-3"></div>
+
+        <div class="mt-4 pt-3 border-t border-stone-200 text-xs text-stone-600 leading-relaxed">
+          <strong>Key Finding:</strong> Under mature super-heavy reusability, launching 35,000 t of Tier III dry hardware and ISRU seed assets costs just <strong>$3.50B (0.03% of LCC)</strong>. Capital bottlenecks shift entirely to outer-planet Helium-3 aerostat mining ($2.67T) and dedicated antiproton collider synthesis ($1.53T).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="habitation-section" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+    <div class="max-w-3xl mb-6">
+      <span class="inline-block px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-teal-100 text-teal-900 rounded mb-2">Bioastronautics &amp; Ecological Closure</span>
+      <h2 class="text-xl sm:text-2xl font-bold text-stone-900">1.0g Centrifugal Artificial Gravity &amp; 100-Year ECLSS Mass Breakeven</h2>
+      <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+        Sustaining human health across multi-decade transits requires continuous 1.0g centrifugal gravity without vestibular Coriolis sickness, hybrid active superconducting magnetic radiation shielding (YBCO/MgB2), and bioregenerative MELiSSA ecosystems coupled with cyclic synthetic torpor stasis.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      <div class="bg-stone-50 rounded-xl border border-stone-200 p-5">
+        <h3 class="text-sm font-bold text-stone-800 mb-1">Interactive Centrifugal Habitat Biomechanics Simulator</h3>
+        <p class="text-xs text-stone-600 mb-4">Adjust habitat spin radius (R) or choose a reference preset to evaluate angular velocity (RPM), Coriolis perturbation, gravity gradient, and CFRP rim hoop stress at 1.00g.</p>
+
+        <div class="flex flex-wrap gap-1.5 mb-4">
+          <button data-radius="6.1" class="rad-preset px-2.5 py-1 text-xs font-semibold rounded border tab-inactive">Nautilus-X (6.1m)</button>
+          <button data-radius="56" class="rad-preset px-2.5 py-1 text-xs font-semibold rounded border tab-active">Tier I (56m)</button>
+          <button data-radius="112" class="rad-preset px-2.5 py-1 text-xs font-semibold rounded border tab-inactive">Tier II (112m)</button>
+          <button data-radius="224" class="rad-preset px-2.5 py-1 text-xs font-semibold rounded border tab-inactive">Tier III (224m)</button>
+        </div>
+
+        <div class="mb-4">
+          <div class="flex justify-between text-xs font-bold text-stone-700 mb-1">
+            <span>Torus Radius (R): <span id="radius-val-display" class="text-teal-700">56.0 m</span></span>
+            <span>Target Floor Gravity: 1.00 g0 (9.81 m/s&sup2;)</span>
+          </div>
+          <input id="radius-slider" type="range" min="6" max="300" step="1" value="56" class="w-full accent-teal-700 cursor-pointer">
+        </div>
+
+        <div id="gravity-metrics-grid" class="grid grid-cols-2 gap-3 text-xs"></div>
+      </div>
+
+      <div class="flex flex-col">
+        <h3 class="text-sm font-bold text-stone-800 mb-1">Cumulative Equivalent System Mass (ESM) per Crewmember (t/CM)</h3>
+        <p class="text-xs text-stone-500 mb-3">Pairing ESA MELiSSA agriculture with 60% cyclic synthetic torpor achieves mass breakeven against ISS physicochemical ECLSS in <strong>1.96 years</strong>, cutting 100-year mass from 169.47 t to 9.76 t/CM.</p>
+        <div class="chart-container">
+          <canvas id="eclssChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finance-section" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+      <div class="max-w-3xl">
+        <span class="inline-block px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-900 rounded mb-2">Astro-Economics &amp; Institutional Governance</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900">2026 Global Macroeconomic Feasibility &amp; ISDB Consortium Capital Stack</h2>
+        <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+          Benchmarked against the IMF October 2026 global nominal GDP of <strong>$128.00 trillion</strong> and SIPRI 2026 global military spending of <strong>$3.05 trillion</strong>, annualized construction CapEx equates to 0.025% (Tier I) to 0.160% (Tier III) of world output—mobilized via an International Space Development Bank (ISDB) issuing sovereign-backed Century Space Bonds.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <button data-fin-tier="tier1" class="fin-tier-btn px-3.5 py-2 rounded-lg text-xs font-bold border tab-active transition">Tier I ($31.64B/yr)</button>
+        <button data-fin-tier="tier2" class="fin-tier-btn px-3.5 py-2 rounded-lg text-xs font-bold border tab-inactive transition">Tier II ($70.44B/yr)</button>
+        <button data-fin-tier="tier3" class="fin-tier-btn px-3.5 py-2 rounded-lg text-xs font-bold border tab-inactive transition">Tier III ($204.50B/yr)</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-5 flex flex-col">
+        <h3 class="text-sm font-bold text-stone-800 mb-1 text-center">Multinational Consortium Share (%)</h3>
+        <p class="text-xs text-stone-500 mb-3 text-center">Four-Pillar Blended Finance: Sovereign Treaties, Century Space Bonds, SWFs &amp; Orbital REITs.</p>
+        <div class="chart-container">
+          <canvas id="consortiumChart"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 overflow-x-auto rounded-xl border border-stone-200">
+        <table class="min-w-full text-xs text-left">
+          <thead class="bg-stone-100 text-stone-700 font-bold uppercase">
+            <tr>
+              <th class="px-3 py-2.5">Participating Geopolitical / Financial Bloc</th>
+              <th class="px-3 py-2.5 text-right">2026 GDP</th>
+              <th class="px-3 py-2.5 text-right">Share</th>
+              <th class="px-3 py-2.5 text-right">Annual CapEx</th>
+              <th class="px-3 py-2.5 text-right">% of Bloc GDP</th>
+            </tr>
+          </thead>
+          <tbody id="consortium-table-body" class="divide-y divide-stone-200 bg-white"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="declarations-section" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+    <h2 class="text-xl font-bold text-stone-900 mb-4">Academic Declarations &amp; Core References</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-stone-700 leading-relaxed mb-6">
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+        <p class="mb-2"><strong>Author Contributions:</strong> <strong>SAMUELSON G</strong> conceived the study architecture, formulated the relativistic astrodynamic and centrifugal artificial gravity equations, constructed the 10-element WBS and NASA AMCM parametric valuation, executed the 10,000-trial Monte Carlo simulation, designed the ISDB financing model, and authored the complete manuscript.</p>
+        <p><strong>Funding &amp; Competing Interests:</strong> Independent interdisciplinary research receiving no external commercial grants or sovereign contract awards. The author declares no competing financial or institutional interests.</p>
+      </div>
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+        <p class="mb-2"><strong>Data &amp; Code Availability:</strong> All parametric equations (NASA JSC AMCM, Relativistic Rocket Equation with pion loss, Equivalent System Mass breakeven equations, and hoop-stress formulas), WBS mass inputs, and 2026 macroeconomic datasets (IMF WEO Oct 2026, SIPRI 2026, ESA Space Economy 2026) are reproduced in full.</p>
+        <p><strong>Ethics Approval:</strong> Not applicable (computational systems-engineering and macroeconomic synthesis using published NASA-STD-3001 and BVAD baselines).</p>
+      </div>
+    </div>
+
+    <details class="group rounded-xl border border-stone-200 bg-stone-50 p-4">
+      <summary class="cursor-pointer text-xs font-bold uppercase tracking-wider text-teal-800 flex items-center justify-between">
+        <span>View Key Peer-Reviewed &amp; Institutional References (Selected Bibliography)</span>
+        <span class="text-stone-500 group-open:rotate-180 transition-transform">&#9660;</span>
+      </summary>
+      <ol class="mt-3 list-decimal list-inside space-y-1.5 text-xs text-stone-600 leading-relaxed">
+        <li>Jones, H. W. (2016). <em>Estimating the Life Cycle Cost of Space Systems</em>. 46th ICES-2016-163; NASA Ames Research Center (20160001190).</li>
+        <li>Guerra, L., &amp; Shishko, R. (1999). Estimating the Cost of Crewed Space Systems. In <em>Human Spaceflight: Mission Analysis and Design</em> (pp. 933–960). McGraw-Hill.</li>
+        <li>Cohen, S. A., Swanson, C., McGreivy, N., et al. (2019). Direct Fusion Drive for Interstellar Exploration. <em>JBIS</em>, 72, 37–50; Princeton Plasma Physics Laboratory.</li>
+        <li>Williams, C. H., Dudzinski, L. A., Borowski, S. K., &amp; Juhasz, A. J. (2005). <em>Piloted Spherical Torus Nuclear Fusion Propulsion (Discovery II)</em>. NASA/TM-2005-213559.</li>
+        <li>Gaidos, G., Lewis, R. A., Smith, G. A., et al. (1998). <em>Antiproton-Catalyzed Microfission/Fusion Propulsion Systems (ICAN-II)</em>. Pennsylvania State University.</li>
+        <li>Swinney, R. W., Freeland, R. M., &amp; Lamontagne, M. (2018). <em>Project Daedalus and Project Icarus Z-Pinch Architecture</em>. Initiative for Interstellar Studies (i4is).</li>
+        <li>Ulmer, S., Jaeger, J., Latacz, B., et al. (2026). Antiproton Trapping for 614 Days. <em>Research Square Preprint</em> (January 2026).</li>
+        <li>Cl&eacute;ment, G. R., Bukley, A. P., &amp; Paloski, W. H. (2015). Artificial Gravity as a Countermeasure During Long-Duration Space Missions. <em>REACH</em>, 1, 1–15.</li>
+        <li>Burger, B., Battiston, R., et al. (2016). Active Radiation Shielding for Long Duration Manned Space Missions: ESA SR2S &amp; NIAC Studies. <em>Frontiers in Oncology</em>, 6, 97.</li>
+        <li>Anderson, M. S., Ewert, M. K., &amp; Keener, J. F. (2022). <em>Life Support Baseline Values and Assumptions Document (BVAD)</em>. NASA/TP-2015-218570 Rev 2.</li>
+        <li>Bradford, J., Schaffer, M., &amp; Talk, D. (2018). <em>Advancing Torpor Inducing Transfer Habitat for Human Stasis to Mars</em>. SpaceWorks NIAC Phase II Report.</li>
+        <li>International Monetary Fund (IMF) (2026), SIPRI (2026), ESA Space Economy Report (2026), &amp; World Economic Forum (2025) Space Finance Datasets.</li>
+      </ol>
+    </details>
+  </section>
+
+</main>
+
+<script>
+const keywordsData = [
+  { term: "Astro-Economics", domain: "economics", tag: "Core Journal Keyword" },
+  { term: "Parametric Cost Estimation", domain: "economics", tag: "Core Journal Keyword" },
+  { term: "Advanced Missions Cost Model (AMCM)", domain: "economics", tag: "Core Journal Keyword" },
+  { term: "Lifecycle Cost (LCC) Analysis", domain: "economics", tag: "Cost Engineering" },
+  { term: "Monte Carlo Cost-Risk Simulation", domain: "economics", tag: "Risk Modeling" },
+  { term: "Equivalent System Mass (ESM)", domain: "economics", tag: "Systems Trade-Off" },
+  { term: "Heavy-Lift Launch Deflation", domain: "economics", tag: "Launch Markets" },
+  { term: "Wright's Law Experience Curves", domain: "economics", tag: "Econometrics" },
+  { term: "Nuclear Fusion Propulsion", domain: "propulsion", tag: "Core Journal Keyword" },
+  { term: "Antiproton-Catalyzed Microfission/Fusion (ACMF)", domain: "propulsion", tag: "Core Journal Keyword" },
+  { term: "Relativistic Rocket Equation", domain: "propulsion", tag: "Astrodynamics" },
+  { term: "Direct Fusion Drive (DFD)", domain: "propulsion", tag: "Plasma Propulsion" },
+  { term: "Spherical Torus Fusion (Discovery II)", domain: "propulsion", tag: "Magnetic Confinement" },
+  { term: "Pulsed ICF (Project Daedalus / Icarus)", domain: "propulsion", tag: "Interstellar Drive" },
+  { term: "Helium-3 Outer-Planet Atmospheric ISRU", domain: "propulsion", tag: "Propellant Mining" },
+  { term: "Centrifugal Artificial Gravity", domain: "bio", tag: "Core Journal Keyword" },
+  { term: "Bioregenerative Life Support (MELiSSA)", domain: "bio", tag: "Core Journal Keyword" },
+  { term: "Active Magnetic Radiation Shielding", domain: "bio", tag: "Core Journal Keyword" },
+  { term: "Rotating Torus Biomechanics & Coriolis Adaptation", domain: "bio", tag: "Human Factors" },
+  { term: "Synthetic Torpor and Metabolic Stasis", domain: "bio", tag: "Bioastronautics" },
+  { term: "Level V Autonomous Robotic Surgery", domain: "bio", tag: "Space Medicine" },
+  { term: "In-Space Servicing, Assembly, and Manufacturing (ISAM)", domain: "finance", tag: "Core Journal Keyword" },
+  { term: "International Space Development Bank (ISDB)", domain: "finance", tag: "Core Journal Keyword" },
+  { term: "Sovereign-Backed Century Space Bonds", domain: "finance", tag: "Infrastructure Debt" },
+  { term: "Orbital Real Estate Investment Trusts (REITs)", domain: "finance", tag: "Commercial Space" },
+  { term: "Multilateral Sovereign Consortia", domain: "finance", tag: "Global Governance" }
+];
+
+function renderKeywords(filter) {
+  const grid = document.getElementById("keyword-grid");
+  const filtered = filter === "all" ? keywordsData : keywordsData.filter(k => k.domain === filter);
+  grid.innerHTML = filtered.map(k => `
+    <div class="p-3 rounded-lg border border-stone-200 bg-stone-50/70 flex items-center justify-between gap-2">
+      <span class="text-xs font-bold text-stone-900">${k.term}</span>
+      <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-white border border-stone-200 text-stone-600 shrink-0">${k.tag}</span>
+    </div>
+  `).join("");
+}
+
+document.querySelectorAll(".kw-filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".kw-filter-btn").forEach(b => {
+      b.classList.remove("tab-active");
+      b.classList.add("tab-inactive");
+    });
+    btn.classList.add("tab-active");
+    btn.classList.remove("tab-inactive");
+    renderKeywords(btn.dataset.kwFilter);
+  });
+});
+
+function showCopyToast(msg) {
+  const toast = document.getElementById("copy-toast");
+  toast.textContent = msg;
+  toast.classList.remove("hidden");
+  setTimeout(() => toast.classList.add("hidden"), 2800);
+}
+
+document.getElementById("copy-journal-kw").addEventListener("click", () => {
+  const text = "Keywords: " + document.getElementById("journal-kw-text").textContent.trim() + ".";
+  navigator.clipboard.writeText(text);
+  showCopyToast("Copied 10-term Standard Journal Keyword line to clipboard.");
+});
+
+document.getElementById("copy-all-kw").addEventListener("click", () => {
+  const text = keywordsData.map(k => k.term).join("; ") + " | ASJC: 2202, 3103, 2002 | JEL: O32, H54, G15, Q57";
+  navigator.clipboard.writeText(text);
+  showCopyToast("Copied all 26 categorized keywords and ASJC/JEL codes to clipboard.");
+});
+
+renderKeywords("all");
+
+const tierData = {
+  tier1: {
+    name: "Tier I: Intra-System Omni-Cruiser",
+    regime: "0.25 – 30 AU (Solar System)",
+    deltav: "400 km/s",
+    crew: "24 Crew (56m 1g Torus)",
+    mass: "1,000 t Dry / 2,800 t Wet",
+    baseline: "$704.77B",
+    p70: "$828.70B",
+    hwTotal: 476.18,
+    mc: [581.50, 746.30, 828.70, 923.00, 1050.30],
+    wbs: [
+      ["WBS 1.0", "Primary Hull, Axial Truss & Whipple Shield", "2.13 / 4 / -0.5", 180.0, 12.66],
+      ["WBS 2.0", "Centrifugal 1g Habitation Torus & Spin Hub", "2.13 / 2 / +1.0", 145.0, 27.60],
+      ["WBS 3.0", "Primary D–He3 Fusion / Propulsion Core", "2.39 / 1 / +2.0", 210.0, 221.51],
+      ["WBS 4.0", "Active Cryogenic & Heat-Pipe Radiators", "2.13 / 3 / +0.5", 130.0, 17.75],
+      ["WBS 5.0", "Hybrid Radiation Shielding (HTS + HDPE)", "2.13 / 2 / +1.0", 95.0, 20.88],
+      ["WBS 6.0", "Closed-Loop Bioregenerative ECLSS (MELiSSA)", "2.13 / 3 / +1.0", 58.0, 13.05],
+      ["WBS 7.0", "Autonomous Surgical Bay, Bioprint & Torpor", "2.13 / 2 / +1.5", 22.0, 9.95],
+      ["WBS 8.0", "Base-Load Nuclear/Fusion Power & Storage", "2.39 / 2 / +1.0", 45.0, 39.90],
+      ["WBS 9.0", "Quantum/Optical Comms, AI Avionics & GNC", "2.39 / 3 / +1.5", 15.0, 20.95],
+      ["WBS 10.0", "Planetary Excursion Landers (SSTO) & ISRU", "2.46 / 2 / +1.0", 100.0, 91.93]
+    ]
+  },
+  tier2: {
+    name: "Tier II: Heliospheric & Oort Precursor",
+    regime: "30 – 10,000 AU (SGL & Oort)",
+    deltav: "3,500 km/s (0.012c)",
+    crew: "60 Crew (112m 1g Torus)",
+    mass: "4,500 t Dry / 22,500 t Wet",
+    baseline: "$2,398.32B ($2.40T)",
+    p70: "$2,808.00B ($2.81T)",
+    hwTotal: 1363.17,
+    mc: [2047.60, 2554.40, 2808.00, 3085.80, 3467.00],
+    wbs: [
+      ["WBS 1.0", "Primary Hull, Axial Truss & Whipple Shield", "2.13 / 4 / -0.5", 850.0, 37.63],
+      ["WBS 2.0", "Centrifugal 1g Habitation Torus & Spin Hub", "2.13 / 2 / +1.0", 520.0, 68.39],
+      ["WBS 3.0", "Hybrid Z-Pinch Fusion & ACMF Core", "2.39 / 1 / +2.0", 980.0, 653.15],
+      ["WBS 4.0", "Active Cryogenic & Liquid-Droplet Radiators", "2.13 / 3 / +0.5", 720.0, 58.61],
+      ["WBS 5.0", "Hybrid Radiation Shielding (HTS + HDPE)", "2.13 / 2 / +1.0", 410.0, 58.46],
+      ["WBS 6.0", "Closed-Loop Bioregenerative ECLSS (MELiSSA)", "2.13 / 3 / +1.0", 240.0, 35.54],
+      ["WBS 7.0", "Autonomous Surgical Bay, Bioprint & Torpor", "2.13 / 2 / +1.5", 95.0, 27.88],
+      ["WBS 8.0", "Base-Load Nuclear/Fusion Power & Storage", "2.39 / 2 / +1.0", 190.0, 110.13],
+      ["WBS 9.0", "Quantum/Optical Comms, AI Avionics & GNC", "2.39 / 3 / +1.5", 55.0, 52.67],
+      ["WBS 10.0", "Planetary Excursion Landers (SSTO) & ISRU", "2.46 / 2 / +1.0", 440.0, 260.72]
+    ]
+  },
+  tier3: {
+    name: "Tier III: Full Omni-Regime Interstellar Ark",
+    regime: "Up to 4.3+ Light-Years",
+    deltav: "36,000 km/s (0.12c)",
+    crew: "200–500 Crew (224m Torus)",
+    mass: "25,000 t Dry / 150,000 t Wet",
+    baseline: "$11,050.00B ($11.05T)",
+    p70: "$13,053.50B ($13.05T)",
+    hwTotal: 4545.76,
+    mc: [9517.80, 11882.80, 13053.50, 14301.80, 15975.60],
+    wbs: [
+      ["WBS 1.0", "Primary Hull, Axial Truss & B4C Nose Shield", "2.13 / 4 / -0.5", 4200.0, 117.19],
+      ["WBS 2.0", "Counter-Rotating 224m 1g Habitation Torus", "2.13 / 2 / +1.0", 2800.0, 225.45],
+      ["WBS 3.0", "Two-Stage Pulsed ICF & Antimatter Afterburner", "2.39 / 1 / +2.0", 5400.0, 2186.07],
+      ["WBS 4.0", "Active Cryogenic & Liquid-Droplet Radiators", "2.13 / 3 / +0.5", 4600.0, 216.29],
+      ["WBS 5.0", "Hybrid Radiation Shielding (HTS + HDPE)", "2.13 / 2 / +1.0", 2400.0, 203.62],
+      ["WBS 6.0", "Closed-Loop Bioregenerative ECLSS (MELiSSA)", "2.13 / 3 / +1.0", 1450.0, 126.40],
+      ["WBS 7.0", "Autonomous Surgical Bay, Bioprint & Torpor", "2.13 / 2 / +1.5", 550.0, 96.41],
+      ["WBS 8.0", "Base-Load Nuclear/Fusion Power & Storage", "2.39 / 2 / +1.0", 1100.0, 380.82],
+      ["WBS 9.0", "Quantum/Optical Comms, AI Avionics & GNC", "2.39 / 3 / +1.5", 300.0, 175.12],
+      ["WBS 10.0", "Planetary Excursion Landers (SSTO) & ISRU", "2.46 / 2 / +1.0", 2200.0, 818.40]
+    ]
+  }
+};
+
+function wrapLabel(str) {
+  if (str.length <= 16) return str;
+  const words = str.split(" ");
+  const lines = [];
+  let current = "";
+  words.forEach(w => {
+    if ((current + " " + w).trim().length <= 16) {
+      current = (current + " " + w).trim();
+    } else {
+      if (current) lines.push(current);
+      current = w;
+    }
+  });
+  if (current) lines.push(current);
+  return lines;
+}
+
+const lccCtx = document.getElementById("lccBreakdownChart").getContext("2d");
+new Chart(lccCtx, {
+  type: "bar",
+  data: {
+    labels: ["Tier I: Solar Omni-Cruiser", "Tier II: Oort Precursor", "Tier III: Interstellar Ark"].map(wrapLabel),
+    datasets: [
+      { label: "Flight Hardware (AMCM)", data: [476.18, 1363.17, 4545.76], backgroundColor: "#0F766E" },
+      { label: "Integration & Wraps (18%)", data: [85.71, 245.37, 818.24], backgroundColor: "#14B8A6" },
+      { label: "Orbital Shipyard (ISAM)", data: [38.50, 145.00, 620.00], backgroundColor: "#44403C" },
+      { label: "Exotic Propellant & ISRU", data: [31.82, 358.56, 4237.50], backgroundColor: "#B45309" },
+      { label: "Lifecycle Ops & Launch", data: [72.56, 286.22, 828.50], backgroundColor: "#A8A29E" }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } },
+      y: { stacked: true, title: { display: true, text: "FY2026 USD ($ Billions)", font: { size: 11 } } }
+    },
+    plugins: {
+      legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 10 } } },
+      tooltip: {
+        callbacks: {
+          label: ctx => `${ctx.dataset.label}: $${ctx.parsed.y.toLocaleString()}B`
+        }
+      }
+    }
+  }
+});
+
+const mcCtx = document.getElementById("monteCarloChart").getContext("2d");
+const monteCarloChart = new Chart(mcCtx, {
+  type: "bar",
+  data: {
+    labels: ["P10 Optimistic", "P50 Median", "P70 NASA Std", "P85 Reserve", "P95 Tail Risk"].map(wrapLabel),
+    datasets: [{
+      label: "Simulated LCC ($ Billions)",
+      data: tierData.tier1.mc,
+      backgroundColor: ["#99F6E4", "#14B8A6", "#0F766E", "#D97706", "#B45309"],
+      borderRadius: 6
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+      y: { title: { display: true, text: "FY2026 USD ($ Billions)", font: { size: 11 } } }
+    },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => `LCC Estimate: $${ctx.parsed.y.toLocaleString()}B`
+        }
+      }
+    }
+  }
+});
+
+function renderTierView(tierKey) {
+  const t = tierData[tierKey];
+  document.getElementById("mc-tier-label").textContent = t.name;
+
+  document.getElementById("tier-detail-banner").innerHTML = `
+    <div class="p-2 bg-white rounded-lg border border-stone-200"><div class="text-[10px] uppercase text-stone-500 font-bold">Operational Regime</div><div class="text-xs font-extrabold text-stone-900 mt-0.5">${t.regime}</div></div>
+    <div class="p-2 bg-white rounded-lg border border-stone-200"><div class="text-[10px] uppercase text-stone-500 font-bold">Total &Delta;v Budget</div><div class="text-xs font-extrabold text-teal-700 mt-0.5">${t.deltav}</div></div>
+    <div class="p-2 bg-white rounded-lg border border-stone-200"><div class="text-[10px] uppercase text-stone-500 font-bold">Crew &amp; Gravity</div><div class="text-xs font-extrabold text-stone-900 mt-0.5">${t.crew}</div></div>
+    <div class="p-2 bg-white rounded-lg border border-stone-200"><div class="text-[10px] uppercase text-stone-500 font-bold">Dry / Wet Mass</div><div class="text-xs font-extrabold text-stone-900 mt-0.5">${t.mass}</div></div>
+    <div class="p-2 bg-white rounded-lg border border-stone-200"><div class="text-[10px] uppercase text-stone-500 font-bold">Deterministic LCC</div><div class="text-xs font-extrabold text-amber-700 mt-0.5">${t.baseline}</div></div>
+    <div class="p-2 bg-white rounded-lg border border-stone-200"><div class="text-[10px] uppercase text-stone-500 font-bold">NASA P70 Budget</div><div class="text-xs font-extrabold text-stone-900 mt-0.5">${t.p70}</div></div>
+  `;
+
+  monteCarloChart.data.datasets[0].data = t.mc;
+  monteCarloChart.update();
+
+  const tbody = document.getElementById("wbs-table-body");
+  tbody.innerHTML = t.wbs.map(row => {
+    const pct = ((row[4] / t.hwTotal) * 100).toFixed(1);
+    return `
+      <tr class="hover:bg-stone-50">
+        <td class="px-3 py-2.5 font-mono font-bold text-teal-800">${row[0]}</td>
+        <td class="px-3 py-2.5 font-medium text-stone-900">${row[1]}</td>
+        <td class="px-3 py-2.5 text-center font-mono text-stone-600">${row[2]}</td>
+        <td class="px-3 py-2.5 text-right font-semibold text-stone-800">${row[3].toLocaleString()} t</td>
+        <td class="px-3 py-2.5 text-right font-bold text-stone-900">$${row[4].toLocaleString()}B</td>
+        <td class="px-3 py-2.5 text-right text-stone-600">${pct}%</td>
+      </tr>
+    `;
+  }).join("") + `
+    <tr class="bg-teal-50/70 font-bold text-stone-900">
+      <td class="px-3 py-2.5" colspan="3">TOTAL FLIGHT HARDWARE DDT&amp;E + FIRST UNIT (AMCM)</td>
+      <td class="px-3 py-2.5 text-right">${t.wbs.reduce((s, r) => s + r[3], 0).toLocaleString()} t</td>
+      <td class="px-3 py-2.5 text-right text-teal-800">$${t.hwTotal.toLocaleString()}B</td>
+      <td class="px-3 py-2.5 text-right">100.0%</td>
+    </tr>
+  `;
+}
+
+document.querySelectorAll(".tier-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tier-btn").forEach(b => {
+      b.classList.remove("tab-active");
+      b.classList.add("tab-inactive");
+    });
+    btn.classList.add("tab-active");
+    btn.classList.remove("tab-inactive");
+    renderTierView(btn.dataset.tier);
+  });
+});
+
+renderTierView("tier1");
+
+const propCtx = document.getElementById("propulsionChart").getContext("2d");
+new Chart(propCtx, {
+  type: "bar",
+  data: {
+    labels: [
+      "Chemical Raptor Methalox",
+      "Nuclear Thermal (DRACO)",
+      "Nuclear Electric (MPD)",
+      "Antimatter ICAN-II",
+      "Direct Fusion Drive (DFD)",
+      "Spherical Torus (Discovery II)",
+      "Pulsed ICF (Daedalus/Icarus)",
+      "Beam-Core p-pbar Pion"
+    ].map(wrapLabel),
+    datasets: [{
+      label: "Specific Impulse Isp (Seconds)",
+      data: [380, 900, 6000, 13500, 15000, 40000, 1000000, 10200000],
+      backgroundColor: ["#A8A29E", "#78716C", "#57534E", "#D97706", "#14B8A6", "#0F766E", "#0D9488", "#B45309"],
+      borderRadius: 4
+    }]
+  },
+  options: {
+    indexAxis: "y",
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      x: { type: "logarithmic", title: { display: true, text: "Specific Impulse Isp (s) — Logarithmic Scale", font: { size: 11 } } },
+      y: { grid: { display: false }, ticks: { font: { size: 10 } } }
+    },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => `Isp: ${ctx.parsed.x.toLocaleString()} s`
+        }
+      }
+    }
+  }
+});
+
+function updateLaunchSensitivity() {
+  const rate = parseFloat(document.getElementById("launch-regime-select").value);
+  const t1Rate = rate === 150 ? 200 : rate;
+  const t2Rate = rate === 150 ? 150 : rate;
+  const t3Rate = rate === 150 ? 100 : rate;
+
+  const t1Cost = (2800000 * t1Rate) / 1e9;
+  const t2Cost = (8100000 * t2Rate) / 1e9;
+  const t3Cost = (35000000 * t3Rate) / 1e9;
+
+  const t3Share = ((t3Cost / (11046.5 + t3Cost)) * 100).toFixed(2);
+
+  document.getElementById("launch-results-grid").innerHTML = `
+    <div class="p-3 bg-white rounded-lg border border-stone-200 flex justify-between items-center">
+      <div><div class="text-xs font-bold text-stone-900">Tier I Emplacement (2,800 t Earth Mass)</div><div class="text-[11px] text-stone-500">Rate: $${t1Rate.toLocaleString()}/kg</div></div>
+      <div class="text-sm font-extrabold text-teal-700">$${t1Cost.toFixed(2)}B</div>
+    </div>
+    <div class="p-3 bg-white rounded-lg border border-stone-200 flex justify-between items-center">
+      <div><div class="text-xs font-bold text-stone-900">Tier II Emplacement (8,100 t Earth Mass)</div><div class="text-[11px] text-stone-500">Rate: $${t2Rate.toLocaleString()}/kg (Bulk fuel mined in-situ)</div></div>
+      <div class="text-sm font-extrabold text-teal-700">$${t2Cost.toFixed(2)}B</div>
+    </div>
+    <div class="p-3 bg-white rounded-lg border border-stone-200 flex justify-between items-center">
+      <div><div class="text-xs font-bold text-stone-900">Tier III Emplacement (35,000 t Earth Mass)</div><div class="text-[11px] text-stone-500">Rate: $${t3Rate.toLocaleString()}/kg &bull; Share of Tier III LCC: ${t3Share}%</div></div>
+      <div class="text-sm font-extrabold text-amber-700">$${t3Cost.toFixed(2)}B</div>
+    </div>
+  `;
+}
+
+document.getElementById("launch-regime-select").addEventListener("change", updateLaunchSensitivity);
+updateLaunchSensitivity();
+
+function updateGravityMetrics(R) {
+  const g0 = 9.80665;
+  const omega = Math.sqrt(g0 / R);
+  const rpm = (omega * 60) / (2 * Math.PI);
+  const vRim = omega * R;
+  const coriolisPct = ((2 * 1.5) / vRim) * 100;
+  const gradientPct = (1.8 / R) * 100;
+  const hoopStressMPa = (1600 * vRim * vRim + (101300 * 4.0) / 0.015) / 1e6;
+  const comfortStatus = rpm <= 3.0 ? "Optimal Comfort (<3.0 RPM)" : rpm <= 4.0 ? "Acceptable Adaptation (<=4.0 RPM)" : "High Motion Sickness Risk (>4.0 RPM)";
+  const comfortColor = rpm <= 3.0 ? "text-teal-700" : rpm <= 4.0 ? "text-amber-700" : "text-red-700";
+
+  document.getElementById("radius-val-display").textContent = `${R.toFixed(1)} m`;
+  document.getElementById("gravity-metrics-grid").innerHTML = `
+    <div class="p-3 bg-white rounded-lg border border-stone-200">
+      <div class="text-[10px] uppercase text-stone-500 font-bold">Required Spin Rate</div>
+      <div class="text-base font-extrabold text-stone-900 mt-0.5">${rpm.toFixed(2)} RPM</div>
+      <div class="text-[11px] font-semibold ${comfortColor}">${comfortStatus}</div>
+    </div>
+    <div class="p-3 bg-white rounded-lg border border-stone-200">
+      <div class="text-[10px] uppercase text-stone-500 font-bold">Coriolis Perturbation</div>
+      <div class="text-base font-extrabold text-stone-900 mt-0.5">${coriolisPct.toFixed(2)}% of g</div>
+      <div class="text-[11px] text-stone-500">At 1.5 m/s crew walk speed</div>
+    </div>
+    <div class="p-3 bg-white rounded-lg border border-stone-200">
+      <div class="text-[10px] uppercase text-stone-500 font-bold">Head-to-Foot Gradient</div>
+      <div class="text-base font-extrabold text-stone-900 mt-0.5">${gradientPct.toFixed(2)}%</div>
+      <div class="text-[11px] text-stone-500">For 1.8 m standing crewmember</div>
+    </div>
+    <div class="p-3 bg-white rounded-lg border border-stone-200">
+      <div class="text-[10px] uppercase text-stone-500 font-bold">CFRP Rim Hoop Stress</div>
+      <div class="text-base font-extrabold text-stone-900 mt-0.5">${hoopStressMPa.toFixed(2)} MPa</div>
+      <div class="text-[11px] text-stone-500">Tangential speed: ${vRim.toFixed(1)} m/s</div>
+    </div>
+  `;
+}
+
+const radSlider = document.getElementById("radius-slider");
+radSlider.addEventListener("input", e => {
+  updateGravityMetrics(parseFloat(e.target.value));
+});
+
+document.querySelectorAll(".rad-preset").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".rad-preset").forEach(b => {
+      b.classList.remove("tab-active");
+      b.classList.add("tab-inactive");
+    });
+    btn.classList.add("tab-active");
+    btn.classList.remove("tab-inactive");
+    const r = parseFloat(btn.dataset.radius);
+    radSlider.value = Math.min(300, Math.round(r));
+    updateGravityMetrics(r);
+  });
+});
+
+updateGravityMetrics(56);
+
+const eclssCtx = document.getElementById("eclssChart").getContext("2d");
+new Chart(eclssCtx, {
+  type: "line",
+  data: {
+    labels: ["Year 1", "Year 3", "Year 10", "Year 30", "Year 100"],
+    datasets: [
+      { label: "Open-Loop Storage", data: [11.58, 34.37, 114.14, 342.06, 1139.76], borderColor: "#A8A29E", backgroundColor: "#A8A29E", borderDash: [5, 5], tension: 0.2 },
+      { label: "ISS Physicochemical", data: [3.13, 6.49, 18.25, 51.85, 169.47], borderColor: "#D97706", backgroundColor: "#D97706", tension: 0.2 },
+      { label: "MELiSSA Bioregenerative", data: [6.88, 7.04, 7.60, 9.21, 14.84], borderColor: "#14B8A6", backgroundColor: "#14B8A6", tension: 0.2 },
+      { label: "Hybrid MELiSSA + Torpor", data: [4.70, 4.80, 5.16, 6.18, 9.76], borderColor: "#0F766E", backgroundColor: "#0F766E", borderWidth: 3, tension: 0.2 }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+      y: { type: "logarithmic", title: { display: true, text: "Cumulative ESM per Crewmember (t/CM) — Log", font: { size: 11 } } }
+    },
+    plugins: {
+      legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 10 } } },
+      tooltip: {
+        callbacks: {
+          label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)} t/CM`
+        }
+      }
+    }
+  }
+});
+
+const consortiumBlocs = [
+  { name: "United States (NASA / USSF / DoE)", gdp: 32.64, share: 0.28 },
+  { name: "European Union + UK + ESA States", gdp: 27.95, share: 0.20 },
+  { name: "People's Republic of China (CNSA)", gdp: 21.55, share: 0.18 },
+  { name: "Sovereign Wealth Funds (GCC / Norway / SG)", gdp: 4.80, share: 0.09 },
+  { name: "Commercial PPPs & Century Space Bonds", gdp: null, share: 0.08 },
+  { name: "Japan & South Korea (JAXA / KASA)", gdp: 6.65, share: 0.07 },
+  { name: "Republic of India (ISRO / IN-SPACe)", gdp: 4.06, share: 0.06 },
+  { name: "Russian Federation & Eurasian Partners", gdp: 2.86, share: 0.04 }
+];
+
+const annualCapexByTier = { tier1: 31.64, tier2: 70.44, tier3: 204.50 };
+
+const consCtx = document.getElementById("consortiumChart").getContext("2d");
+new Chart(consCtx, {
+  type: "doughnut",
+  data: {
+    labels: ["USA (28%)", "EU/UK/ESA (20%)", "China (18%)", "SWFs (9%)", "PPPs & Bonds (8%)", "Japan/Korea (7%)", "India (6%)", "Russia/Eurasia (4%)"],
+    datasets: [{
+      data: [28, 20, 18, 9, 8, 7, 6, 4],
+      backgroundColor: ["#0F766E", "#14B8A6", "#B45309", "#D97706", "#44403C", "#57534E", "#0D9488", "#A8A29E"],
+      borderWidth: 2,
+      borderColor: "#FFFFFF"
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: "bottom", labels: { boxWidth: 11, font: { size: 10 } } },
+      tooltip: {
+        callbacks: {
+          label: ctx => `${ctx.label}: ${ctx.parsed}% of ISDB Capital Stack`
+        }
+      }
+    }
+  }
+});
+
+function renderConsortiumTable(tierKey) {
+  const totalAnnual = annualCapexByTier[tierKey];
+  const tbody = document.getElementById("consortium-table-body");
+  tbody.innerHTML = consortiumBlocs.map(b => {
+    const annualAmt = totalAnnual * b.share;
+    const gdpPct = b.gdp ? ((annualAmt / (b.gdp * 1000)) * 100).toFixed(3) + "%" : "Capital Markets";
+    return `
+      <tr class="hover:bg-stone-50">
+        <td class="px-3 py-2 font-medium text-stone-900">${b.name}</td>
+        <td class="px-3 py-2 text-right text-stone-600">${b.gdp ? "$" + b.gdp.toFixed(2) + "T" : "Global Mkt"}</td>
+        <td class="px-3 py-2 text-right font-semibold text-stone-800">${(b.share * 100).toFixed(1)}%</td>
+        <td class="px-3 py-2 text-right font-bold text-teal-800">$${annualAmt.toFixed(2)}B/yr</td>
+        <td class="px-3 py-2 text-right text-stone-600">${gdpPct}</td>
+      </tr>
+    `;
+  }).join("") + `
+    <tr class="bg-amber-50/80 font-bold text-stone-900">
+      <td class="px-3 py-2.5">TOTAL CONSORTIUM COMMITMENT</td>
+      <td class="px-3 py-2.5 text-right">$128.00T (World)</td>
+      <td class="px-3 py-2.5 text-right">100.0%</td>
+      <td class="px-3 py-2.5 text-right text-amber-800">$${totalAnnual.toFixed(2)}B/yr</td>
+      <td class="px-3 py-2.5 text-right">${((totalAnnual / 128000) * 100).toFixed(3)}% World GDP</td>
+    </tr>
+  `;
+}
+
+document.querySelectorAll(".fin-tier-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".fin-tier-btn").forEach(b => {
+      b.classList.remove("tab-active");
+      b.classList.add("tab-inactive");
+    });
+    btn.classList.add("tab-active");
+    btn.classList.remove("tab-inactive");
+    renderConsortiumTable(btn.dataset.finTier);
+  });
+});
+
+renderConsortiumTable("tier1");
+</script>
+</body>
+</html>
