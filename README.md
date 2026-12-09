@@ -3,7 +3,7 @@
 **Author:** SAMUELSON G  
 **Department:** Astro-Economics, Gravitational Systems Engineering, and Deep-Space Architecture  
 **Status:** Publication-Ready Research Manuscript & Interactive Single-Page Application (SPA)  
-**Live Web Explorer:** [GitHub Pages Live Demo](https://[your-github-username].github.io/chronos-aethelgard-deepspace-economics/)
+**Live Web Explorer:** [GitHub Pages Live Demo](https://samuelson777.github.io/chronos-aethelgard-deepspace-economics/)
 
 [![DOI](https://img.shields.io/badge/DOI%20ResearchGate-10.13140/RG.2.2.20993.70240-blue)](https://doi.org/10.13140/RG.2.2.20993.70240)  
 [![Zenodo](https://img.shields.io/badge/Zenodo-blue)](https://zenodo.org/records/25012485)  
